@@ -1,40 +1,15 @@
-**Automatic Trash Bin System Using Arduino Uno**
-**Project Overview**
+# Tempat sampah otomatis berbasis Arduino Uno
 
-This project presents an Automatic Trash Bin System developed as a Final Project (Tugas Akhir) using Arduino Uno. The system is designed to improve hygiene and convenience by automatically opening and closing the trash bin lid based on object detection. In addition, the system monitors the trash level and provides an alert when the bin is full.
+Proyek tugas akhir ini menggunakan dua sensor ultrasonik dengan fungsi berbeda. Sensor di depan mendeteksi tangan agar pengguna bisa membuang sampah tanpa menyentuh tutup. Sensor di dalam mengukur sisa ruang untuk menentukan kapan tempat sampah perlu dikosongkan.
 
-Although this is a physical embedded system project, all source code, system design, and documentation are managed and published on GitHub as part of academic reporting and professional portfolio development.
+## Cara kerja
 
+1. Sensor depan mengukur jarak benda di depannya.
+2. Ketika jarak lebih kecil dari batas yang ditentukan dalam program, Arduino menggerakkan motor servo untuk membuka tutup.
+3. Setelah jeda singkat, servo menutupnya kembali.
+4. Sensor kedua mengukur jarak ke permukaan sampah. Semakin tinggi tumpukan, semakin kecil jarak yang terbaca.
+5. Saat pembacaan mencapai batas penuh, Arduino mengaktifkan buzzer sebagai tanda peringatan.
 
-**Objectives**
+## Komponen dan perangkat lunak
 
--Design an automatic trash bin using an embedded system
--Implement distance-based object detection using ultrasonic sensors
--Control a servo motor for automatic lid operation
--Provide an alert mechanism when the trash bin is full
--Document the system in a structured and reproducible manner
-
-
-**System Working Principle**
-
--Ultrasonic Sensor 1 detects the presence of an object (e.g., hand) in front of the trash bin.
--When the detected distance is below a predefined threshold, the Arduino Uno activates the servo motor to open the lid.
--After a short delay, the lid automatically closes.
--Ultrasonic Sensor 2 measures the trash level inside the bin.
--If the measured distance indicates a full condition, a buzzer is activated as an alert.
-
-**Hardware Components**
-
-Arduino Uno
--Ultrasonic Sensor HC-SR04 (2 units)
--Servo Motor
--Buzzer
--Jumper Wires
--External Power Supply
-
-
-**Software & Tools**
-
-Arduino IDE
-Arduino Servo Library
-GitHub (version control & documentation)
+Rangkaian fisik menggunakan Arduino Uno, dua sensor HC-SR04, motor servo, buzzer, kabel penghubung, dan catu daya eksternal. Program dibuat dengan Arduino IDE dan pustaka Servo. Kode, rancangan, dan dokumentasi disimpan di GitHub agar perubahan selama pengerjaan dapat ditelusuri.
